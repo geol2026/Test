@@ -1,0 +1,16 @@
+set -e
+
+test1.txt ="$1"
+test2.txt ="$2"
+
+if [ $# -ne 2 ]; then
+echo "Usage: $0 file1 file2"
+exit 1
+fi
+
+# Read both files line-by-line together
+paste "$FILE1" "$FILE2" | while IFS=$'\t' read -r NUM1 NUM2
+do
+RESULT=$(echo "$NUM1 - $NUM2" | bc)
+echo "$RESULT"
+done 
